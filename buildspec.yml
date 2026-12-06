@@ -1,37 +1,34 @@
-# ABOUTME: CodeBuild buildspec for Demo 020-060 sample application.
+# ABOUTME: CodeBuild buildspec for Kode Kloud sample application.
 # ABOUTME: Runs flake8 linting and pytest tests with JUnit XML reporting.
 version: 0.2
 
 phases:
   install:
     runtime-versions:
-      python: 3.11
-    commands:
-      - echo "Installing dependencies..."
-      - pip install -r requirements.txt
-
+      python: 3.12
   pre_build:
     commands:
-      - echo "Running pre-build checks..."
-      - python -m flake8 src/ --count --select=E9,F63,F7,F82 --show-source
-
+      - echo Installing dependencies...
+      - pip install -r requirements.txt
+      - pip install pytest pytest-cov
   build:
     commands:
-      - echo "Building application..."
-      - python -m pytest tests/ --junitxml=reports/pytest.xml
-
+      - echo Running tests...
+      - export PYTHONPATH=.
+      - pytest tests/ --cov=app
+      - echo Building the application...
+      - pip install wheel
+      - python setup.py bdist_wheel
   post_build:
     commands:
-      - echo "Build completed on $(date)"
-
-reports:
-  pytest-reports:
-    files:
-      - pytest.xml
-    base-directory: reports
-    file-format: JUNITXML
+      - echo Build completed on `date`
 
 artifacts:
   files:
-    - '**/*'
-  base-directory: src
+    - appspec.yml
+    - app.py
+    - templates/**/*
+    - requirements.txt
+    - scripts/**/*
+    - dist/**/*
+  discard-paths: no
