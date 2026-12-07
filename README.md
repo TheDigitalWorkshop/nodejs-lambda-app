@@ -1,3 +1,3 @@
 # Sample Flask Web App
 
-This is a simple Flask application. ALtered by me.
+This is a simple Flask application.
